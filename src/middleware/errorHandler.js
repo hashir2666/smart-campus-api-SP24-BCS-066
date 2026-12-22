@@ -9,10 +9,7 @@ function errorHandler(err, req, res, _next) {
     console.error(err);
   }
 
-  res.status(status).json({
-    message: err.message,
-    stack: err.stack,
-  });
+  return res.status(status).json({ message: status >= 500 ? 'Internal server error' : err.message });
 }
 
 module.exports = errorHandler;
